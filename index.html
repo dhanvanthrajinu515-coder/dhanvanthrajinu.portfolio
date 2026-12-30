@@ -512,35 +512,5 @@ if(!window.open(u,'_blank'))location.href=u;form.reset()});
  addEventListener('pointerdown',function(e){if(e.target.closest('a,button,input,textarea,.fest'))return;burst(e.clientX,e.clientY);go(1500)});
 })();
 </script>
-<!-- AVAILABILITY BADGE + EN/TA LANGUAGE SWITCH -->
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-.avl{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border-radius:99px;border:1px solid #1f6b3a;background:#0b1a10;color:#d6ffe4;font:700 .85rem 'DM Sans',system-ui,sans-serif;margin-bottom:16px;transition:transform .25s}
-.avl:hover{transform:translateY(-2px)}
-.avl::before{content:"";width:10px;height:10px;border-radius:50%;background:#34d27b;animation:ping 1.8s infinite}
-.avl.off{border-color:#6b4a1f;background:#1a1308;color:#ffe3b8}
-.avl.off::before{background:#ffb347;animation:none}
-@keyframes ping{0%{box-shadow:0 0 0 0 #34d27bb0}70%,100%{box-shadow:0 0 0 10px #34d27b00}}
-.lg{display:flex;border:1px solid #2b161a;border-radius:99px;background:#12090c;padding:3px;cursor:pointer;font:700 .78rem 'DM Sans','Noto Sans Tamil',sans-serif;color:#b8abae}
-.lg span{padding:5px 12px;border-radius:99px;transition:.25s}
-.lg span.on{background:#e11d2e;color:#fff}
-.lg.fixed{position:fixed;top:16px;right:16px;z-index:70}
-html[lang=ta] body,html[lang=ta] input,html[lang=ta] textarea,html[lang=ta] button{font-family:'Noto Sans Tamil','DM Sans',sans-serif}
-html[lang=ta] :is(h2,.proj h3,blockquote,.core,.hero-text .role){font-family:'Noto Sans Tamil',sans-serif;font-weight:700}
-html[lang=ta] h2{font-size:clamp(2rem,5vw,3.8rem);line-height:1.2}
-html[lang=ta] :is(nav a,.kick,.btn,.hire,.fl a,h2,blockquote,.core,.yr,.welcome){letter-spacing:normal}
-</style>
-<script>
-(function(){
- /* ===== 1. AVAILABILITY: change true to false when you are busy ===== */
- var AVAILABLE=true;
- var badge=document.createElement('a');
- badge.href='#contact';badge.className='avl'+(AVAILABLE?'':' off');
- badge.textContent=AVAILABLE?'Available for projects':'Currently booked';
- var ht=document.querySelector('.hero-text');
- if(ht)ht.insertBefore(badge,ht.firstChild);else{badge.style.cssText='position:fixed;left:16px;top:76px;z-index:60';document.body.appendChild(badge)}
-
-
-</script>
 </body>
 </html>
