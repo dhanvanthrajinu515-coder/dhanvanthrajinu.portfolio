@@ -439,5 +439,44 @@ const u='https://wa.me/'+WA+'?text='+encodeURIComponent(`Hi Dhanvanth, I'm ${v.n
 st.className='ok';st.textContent='Opening WhatsApp… tap send there to deliver your message.';
 if(!window.open(u,'_blank'))location.href=u;form.reset()});
 </script>
+ <!-- FESTIVAL BADGE -->
+<style>
+.fest{position:fixed;right:14px;bottom:215px;z-index:61;display:flex;align-items:center;gap:8px;padding:9px 14px 9px 16px;border-radius:99px;background:#12090c;border:1px solid #ffb347;color:#fff;font:700 .9rem 'DM Sans',system-ui,sans-serif;box-shadow:0 0 24px #ff8a3d55;animation:festIn .8s cubic-bezier(.2,.8,.2,1) both}
+.fest b{background:linear-gradient(90deg,#ffd27a,#fff,#ffd27a);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2.5s linear infinite}
+.fest button{background:none;border:0;color:#b8abae;cursor:pointer;font-size:1rem;line-height:1}
+.fest i{position:absolute;color:#ffd27a;font-style:normal;pointer-events:none;animation:tw 1.8s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(90deg)}}
+@keyframes shine{to{background-position:-200% 0}}
+@keyframes festIn{from{opacity:0;transform:translateY(20px) scale(.9)}}
+@media(max-width:520px){.fest{bottom:160px;font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){.fest,.fest b,.fest i{animation:none}}
+</style>
+<script>
+(function(){
+ // EDIT HERE: 'MM-DD' repeats every year, 'YYYY-MM-DD' is for one year only (e.g. Diwali)
+ var FESTIVALS={
+  '01-01':'Happy New Year',
+  '01-14':'Happy Pongal',
+  '01-26':'Happy Republic Day',
+  '04-14':'Happy Tamil New Year',
+  '08-15':'Happy Independence Day',
+  '12-25':'Merry Christmas'
+ };
+ var d=new Date(),p=function(n){return String(n).padStart(2,'0')},
+ md=p(d.getMonth()+1)+'-'+p(d.getDate()),
+ text=new URLSearchParams(location.search).get('greet')||FESTIVALS[d.getFullYear()+'-'+md]||FESTIVALS[md];
+ if(!text)return;
+ try{if(sessionStorage.getItem('festOff'))return}catch(e){}
+ var el=document.createElement('div');
+ el.className='fest';el.setAttribute('role','status');
+ el.innerHTML='<b></b><button aria-label="Close">×</button>';
+ el.querySelector('b').textContent='✨ '+text;
+ for(var i=0;i<7;i++){var s=document.createElement('i');s.textContent='✦';
+  s.style.cssText='left:'+(Math.random()*100)+'%;top:'+(Math.random()*120-10)+'%;font-size:'+(8+Math.random()*8)+'px;animation-delay:'+(Math.random()*1.8)+'s';
+  el.appendChild(s)}
+ el.querySelector('button').onclick=function(){el.remove();try{sessionStorage.setItem('festOff',1)}catch(e){}};
+ document.body.appendChild(el);
+})();
+</script>
 </body>
 </html>
