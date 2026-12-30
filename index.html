@@ -439,43 +439,77 @@ const u='https://wa.me/'+WA+'?text='+encodeURIComponent(`Hi Dhanvanth, I'm ${v.n
 st.className='ok';st.textContent='Opening WhatsApp… tap send there to deliver your message.';
 if(!window.open(u,'_blank'))location.href=u;form.reset()});
 </script>
- <!-- FESTIVAL BADGE -->
+<!-- FESTIVAL MODE: fireworks + confetti + avatar greeting + badge -->
 <style>
 .fest{position:fixed;right:14px;bottom:215px;z-index:61;display:flex;align-items:center;gap:8px;padding:9px 14px 9px 16px;border-radius:99px;background:#12090c;border:1px solid #ffb347;color:#fff;font:700 .9rem 'DM Sans',system-ui,sans-serif;box-shadow:0 0 24px #ff8a3d55;animation:festIn .8s cubic-bezier(.2,.8,.2,1) both}
 .fest b{background:linear-gradient(90deg,#ffd27a,#fff,#ffd27a);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2.5s linear infinite}
 .fest button{background:none;border:0;color:#b8abae;cursor:pointer;font-size:1rem;line-height:1}
-.fest i{position:absolute;color:#ffd27a;font-style:normal;pointer-events:none;animation:tw 1.8s ease-in-out infinite}
-@keyframes tw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(90deg)}}
+.hat{position:absolute;left:50%;top:-16px;font-size:2rem;transform:translateX(-50%) rotate(14deg);animation:hat .9s cubic-bezier(.3,1.6,.5,1) 4s both;filter:drop-shadow(0 4px 8px #000a)}
+#fxc{position:fixed;inset:0;width:100%;height:100%;z-index:59;pointer-events:none}
+@keyframes hat{from{opacity:0;transform:translateX(-50%) translateY(-40px) rotate(60deg)}}
 @keyframes shine{to{background-position:-200% 0}}
 @keyframes festIn{from{opacity:0;transform:translateY(20px) scale(.9)}}
 @media(max-width:520px){.fest{bottom:160px;font-size:.8rem}}
-@media(prefers-reduced-motion:reduce){.fest,.fest b,.fest i{animation:none}}
 </style>
 <script>
 (function(){
- // EDIT HERE: 'MM-DD' repeats every year, 'YYYY-MM-DD' is for one year only (e.g. Diwali)
+ /* EDIT HERE. Key: 'MM-DD' repeats every year, 'YYYY-MM-DD' is for one year only.
+    t = greeting text, e = falling emojis, c = firework colours */
  var FESTIVALS={
-  '01-01':'Happy New Year',
-  '01-14':'Happy Pongal',
-  '01-26':'Happy Republic Day',
-  '04-14':'Happy Tamil New Year',
-  '08-15':'Happy Independence Day',
-  '12-25':'Merry Christmas'
+  '01-01':{t:'Happy New Year',e:['🎉','✨','🥳'],c:['#ffd27a','#ff5566','#ffffff','#7a52ff']},
+  '01-14':{t:'Happy Pongal',e:['🌾','🍚','☀️'],c:['#ffb347','#ffd27a','#ff7a3d']},
+  '01-26':{t:'Happy Republic Day',e:['🇮🇳','✨'],c:['#ff9933','#ffffff','#138808']},
+  '04-14':{t:'Happy Tamil New Year',e:['🌼','✨','🥭'],c:['#ffd27a','#ff9933','#ff5566']},
+  '08-15':{t:'Happy Independence Day',e:['🇮🇳','✨'],c:['#ff9933','#ffffff','#138808']},
+  '12-25':{t:'Merry Christmas',e:['🎄','❄️','🎁'],c:['#ff5566','#ffffff','#2ecc71']}
+  /* example for one year only: '2027-11-08':{t:'Happy Diwali',e:['🪔','✨','🎆'],c:['#ffd27a','#ff7a3d','#ff5566']} */
  };
  var d=new Date(),p=function(n){return String(n).padStart(2,'0')},
  md=p(d.getMonth()+1)+'-'+p(d.getDate()),
- text=new URLSearchParams(location.search).get('greet')||FESTIVALS[d.getFullYear()+'-'+md]||FESTIVALS[md];
- if(!text)return;
- try{if(sessionStorage.getItem('festOff'))return}catch(e){}
- var el=document.createElement('div');
- el.className='fest';el.setAttribute('role','status');
+ q=new URLSearchParams(location.search).get('greet'), // test: add ?greet=Happy Diwali to the address
+ f=q?{t:q,e:['🎉','✨','🪔'],c:['#ffd27a','#ff5566','#fff','#7a52ff']}:(FESTIVALS[d.getFullYear()+'-'+md]||FESTIVALS[md]);
+ if(!f)return;
+ var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,seen=0;
+ try{seen=sessionStorage.getItem('festFx')}catch(e){}
+
+ // 1. corner badge
+ var el=document.createElement('div');el.className='fest';el.setAttribute('role','status');
  el.innerHTML='<b></b><button aria-label="Close">×</button>';
- el.querySelector('b').textContent='✨ '+text;
- for(var i=0;i<7;i++){var s=document.createElement('i');s.textContent='✦';
-  s.style.cssText='left:'+(Math.random()*100)+'%;top:'+(Math.random()*120-10)+'%;font-size:'+(8+Math.random()*8)+'px;animation-delay:'+(Math.random()*1.8)+'s';
-  el.appendChild(s)}
- el.querySelector('button').onclick=function(){el.remove();try{sessionStorage.setItem('festOff',1)}catch(e){}};
+ el.querySelector('b').textContent='✨ '+f.t;
+ el.querySelector('button').onclick=function(){el.remove()};
  document.body.appendChild(el);
+
+ // 2. avatar greeting + party hat
+ var bub=document.getElementById('bub'),me=document.getElementById('me');
+ if(bub)bub.textContent=f.t+'! 🎉';
+ if(me){var h=document.createElement('span');h.className='hat';h.textContent='🥳';me.appendChild(h)}
+ if(calm)return;
+
+ // 3. fireworks + falling emojis
+ var cv=document.createElement('canvas');cv.id='fxc';document.body.appendChild(cv);
+ var x=cv.getContext('2d'),W,H,P=[],E=[],run=0,end=0,auto;
+ function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}size();addEventListener('resize',size);
+ function burst(px,py){for(var i=0;i<80;i++){var a=Math.random()*6.283,s=1.5+Math.random()*5;
+  P.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:70+Math.random()*30,c:f.c[i%f.c.length]})}}
+ function fall(){E.push({x:Math.random()*W,y:-30,s:16+Math.random()*16,v:1+Math.random()*2,w:Math.random()*6,e:f.e[Math.floor(Math.random()*f.e.length)]})}
+ function loop(){
+  x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,.22)';x.fillRect(0,0,W,H);
+  x.globalCompositeOperation='source-over';
+  P=P.filter(function(q){q.x+=q.vx;q.y+=q.vy;q.vx*=.98;q.vy=q.vy*.98+.06;q.l--;
+   x.globalAlpha=Math.max(q.l/60,0);x.fillStyle=q.c;x.beginPath();x.arc(q.x,q.y,2.2,0,6.283);x.fill();return q.l>0});
+  x.globalAlpha=1;
+  E=E.filter(function(q){q.y+=q.v;q.x+=Math.sin((q.y+q.w*40)/40);x.font=q.s+'px serif';x.fillText(q.e,q.x,q.y);return q.y<H+40});
+  if(Date.now()<end&&Math.random()<.12)fall();
+  if(P.length||E.length||Date.now()<end)requestAnimationFrame(loop);else{run=0;x.clearRect(0,0,W,H)}
+ }
+ function go(ms){end=Date.now()+ms;if(!run){run=1;loop()}}
+ function show(){
+  go(9000);
+  var n=0;clearInterval(auto);auto=setInterval(function(){burst(W*(.15+Math.random()*.7),H*(.12+Math.random()*.4));if(++n>12)clearInterval(auto)},550);
+ }
+ if(!seen){setTimeout(show,2600);try{sessionStorage.setItem('festFx',1)}catch(e){}}
+ // tap or click anywhere = your own firework
+ addEventListener('pointerdown',function(e){if(e.target.closest('a,button,input,textarea,.fest'))return;burst(e.clientX,e.clientY);go(1500)});
 })();
 </script>
 </body>
