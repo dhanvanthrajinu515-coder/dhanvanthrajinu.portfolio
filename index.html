@@ -512,5 +512,108 @@ if(!window.open(u,'_blank'))location.href=u;form.reset()});
  addEventListener('pointerdown',function(e){if(e.target.closest('a,button,input,textarea,.fest'))return;burst(e.clientX,e.clientY);go(1500)});
 })();
 </script>
+<!-- AVAILABILITY BADGE + EN/TA LANGUAGE SWITCH -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+.avl{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border-radius:99px;border:1px solid #1f6b3a;background:#0b1a10;color:#d6ffe4;font:700 .85rem 'DM Sans',system-ui,sans-serif;margin-bottom:16px;transition:transform .25s}
+.avl:hover{transform:translateY(-2px)}
+.avl::before{content:"";width:10px;height:10px;border-radius:50%;background:#34d27b;animation:ping 1.8s infinite}
+.avl.off{border-color:#6b4a1f;background:#1a1308;color:#ffe3b8}
+.avl.off::before{background:#ffb347;animation:none}
+@keyframes ping{0%{box-shadow:0 0 0 0 #34d27bb0}70%,100%{box-shadow:0 0 0 10px #34d27b00}}
+.lg{display:flex;border:1px solid #2b161a;border-radius:99px;background:#12090c;padding:3px;cursor:pointer;font:700 .78rem 'DM Sans','Noto Sans Tamil',sans-serif;color:#b8abae}
+.lg span{padding:5px 12px;border-radius:99px;transition:.25s}
+.lg span.on{background:#e11d2e;color:#fff}
+.lg.fixed{position:fixed;top:16px;right:16px;z-index:70}
+html[lang=ta] body,html[lang=ta] input,html[lang=ta] textarea,html[lang=ta] button{font-family:'Noto Sans Tamil','DM Sans',sans-serif}
+html[lang=ta] :is(h2,.proj h3,blockquote,.core,.hero-text .role){font-family:'Noto Sans Tamil',sans-serif;font-weight:700}
+html[lang=ta] h2{font-size:clamp(2rem,5vw,3.8rem);line-height:1.2}
+html[lang=ta] :is(nav a,.kick,.btn,.hire,.fl a,h2,blockquote,.core,.yr,.welcome){letter-spacing:normal}
+</style>
+<script>
+(function(){
+ /* ===== 1. AVAILABILITY: change true to false when you are busy ===== */
+ var AVAILABLE=true;
+ var badge=document.createElement('a');
+ badge.href='#contact';badge.className='avl'+(AVAILABLE?'':' off');
+ badge.textContent=AVAILABLE?'Available for projects':'Currently booked';
+ var ht=document.querySelector('.hero-text');
+ if(ht)ht.insertBefore(badge,ht.firstChild);else{badge.style.cssText='position:fixed;left:16px;top:76px;z-index:60';document.body.appendChild(badge)}
+
+ /* ===== 2. TAMIL TRANSLATIONS: English text (left) → Tamil (right) ===== */
+ var D={
+  'Home':'முகப்பு','About':'என்னைப் பற்றி','Tools':'கருவிகள்','Journey':'பயணம்','Work':'படைப்புகள்','Skills':'திறன்கள்','Contact':'தொடர்பு','Let’s talk':'பேசலாம்','Menu':'பட்டி',
+  'Available for projects':'திட்டங்களுக்குத் தயார்','Currently booked':'தற்போது பணியில் உள்ளேன்',
+  'I turn ideas into clean, functional digital experiences. Aspiring developer, IoT innovator and designer, building practical solutions with code, creativity and technology.':'எண்ணங்களை தெளிவான, பயனுள்ள டிஜிட்டல் அனுபவங்களாக மாற்றுகிறேன். குறியீடு, படைப்பாற்றல் மற்றும் தொழில்நுட்பத்தின் மூலம் நடைமுறை தீர்வுகளை உருவாக்கும் வளரும் டெவலப்பர், IoT புதுமையாளர் மற்றும் வடிவமைப்பாளர்.',
+  'View work':'படைப்புகளைப் பார்க்க','Contact me':'தொடர்பு கொள்ள',
+  'About me':'என்னைப் பற்றி','Creative':'படைப்பாற்றல்','developer':'டெவலப்பர்',
+  'I’m Dhanvanth Rajinu, building clean, modern web experiences with Figma, Framer, Adobe tools, Arduino IDE and VS Code, and connecting them to real hardware.':'நான் தன்வந்த் ராஜினு. Figma, Framer, Adobe கருவிகள், Arduino IDE மற்றும் VS Code மூலம் தெளிவான, நவீன வலை அனுபவங்களை உருவாக்கி, அவற்றை உண்மையான ஹார்டுவேருடன் இணைக்கிறேன்.',
+  'I care about the details most people skip: spacing, motion, and how something feels to use, not just how it looks.':'பலர் கவனிக்காத விவரங்களில் நான் அக்கறை காட்டுகிறேன்: இடைவெளி, இயக்கம், மற்றும் பயன்படுத்தும்போது எப்படி உணர்கிறது என்பது, பார்ப்பதற்கு எப்படி இருக்கிறது என்பது மட்டுமல்ல.',
+  'No greatness to claim, no noise to make. Just a good heart and a silent ambition.':'பெருமை பேச வேண்டாம், சத்தம் போட வேண்டாம். நல்ல மனமும் அமைதியான லட்சியமும் போதும்.',
+  'Let’s connect':'இணைவோம்',
+  'My toolkit':'என் கருவிகள்','The creative':'படைப்பாற்றல்','universe':'உலகம்','The tools I use every day to design, code and build.':'வடிவமைக்க, குறியீடு எழுத, உருவாக்க நான் தினமும் பயன்படுத்தும் கருவிகள்.','Build':'உருவாக்கு','Design':'வடிவமை','Connect':'இணை',
+  'Learning timeline':'கற்றல் காலவரிசை','My journey':'என் பயணம்','so far':'இதுவரை','From curiosity about machines to software, hardware and design. Scroll sideways to follow it.':'இயந்திரங்கள் மீதான ஆர்வத்திலிருந்து மென்பொருள், ஹார்டுவேர் மற்றும் வடிவமைப்பு வரை. பக்கவாட்டில் நகர்த்தி பின்தொடருங்கள்.',
+  'The beginning':'தொடக்கம்','Started my school journey, building the foundation for future learning.':'பள்ளிப் பயணத்தைத் தொடங்கி, எதிர்காலக் கற்றலுக்கு அடித்தளம் அமைத்தேன்.',
+  'Mechanical systems':'இயந்திர அமைப்புகள்','Became interested in how vehicles, cranes, JCB machines and other systems operate.':'வாகனங்கள், கிரேன்கள், JCB இயந்திரங்கள் மற்றும் பிற அமைப்புகள் எப்படி இயங்குகின்றன என்பதில் ஆர்வம் வந்தது.',
+  'First experiments':'முதல் முயற்சிகள்','Small projects with motors, fans, lights, switches, resistors and simple circuits.':'மோட்டார், மின்விசிறி, விளக்குகள், சுவிட்சுகள், ரெசிஸ்டர்கள் மற்றும் எளிய சர்க்யூட்களுடன் சிறு திட்டங்கள்.',
+  'Learning by building':'செய்து கற்றல்','Explored physical components, movement and simple control systems.':'இயற்பியல் பாகங்கள், இயக்கம் மற்றும் எளிய கட்டுப்பாட்டு அமைப்புகளை ஆராய்ந்தேன்.',
+  'Ideas into models':'எண்ணங்கள் மாதிரிகளாக','Kept building small models inspired by real-world machines.':'நிஜ உலக இயந்திரங்களால் ஈர்க்கப்பட்ட சிறு மாதிரிகளை உருவாக்கினேன்.',
+  'Technical curiosity':'தொழில்நுட்ப ஆர்வம்','Kept learning and exploring ideas for practical projects.':'தொடர்ந்து கற்று, நடைமுறைத் திட்டங்களுக்கான யோசனைகளை ஆராய்ந்தேன்.',
+  'Digital technology':'டிஜிட்டல் தொழில்நுட்பம்','Began structured technical learning and found opportunities in computing.':'முறையான தொழில்நுட்பக் கற்றலைத் தொடங்கி, கணினித் துறையில் வாய்ப்புகளைக் கண்டேன்.',
+  'Technical foundation':'தொழில்நுட்ப அடித்தளம்','Built the base for my journey in communication and computer technology.':'தகவல் தொடர்பு மற்றும் கணினித் தொழில்நுட்பப் பயணத்திற்கான அடித்தளத்தை அமைத்தேன்.',
+  'Web and digital design':'வலை மற்றும் டிஜிட்டல் வடிவமைப்பு','Frontend development, JavaScript, React, interface design, Figma and Canva.':'Frontend மேம்பாடு, JavaScript, React, இடைமுக வடிவமைப்பு, Figma மற்றும் Canva.',
+  'Software meets hardware':'மென்பொருளும் ஹார்டுவேரும்','SmartPark AI, Smart Switch, EasyBill, ESP32 prototypes and full-stack web apps.':'SmartPark AI, Smart Switch, EasyBill, ESP32 முன்மாதிரிகள் மற்றும் full-stack வலை செயலிகள்.',
+  'Selected work':'தேர்ந்தெடுத்த படைப்புகள்','Projects':'திட்டங்கள்','Software and hardware that work together in the real world.':'நிஜ உலகில் ஒன்றாகச் செயல்படும் மென்பொருளும் ஹார்டுவேரும்.',
+  'An intelligent parking system using IoT sensors, RFID and real-time slot monitoring. Users check availability, book slots, pay and view history in a web app, while an admin dashboard manages slots, bookings, vehicles and customers.':'IoT சென்சார்கள், RFID மற்றும் நேரலை இட கண்காணிப்பைப் பயன்படுத்தும் அறிவார்ந்த பார்க்கிங் அமைப்பு. பயனர்கள் வலை செயலியில் இடம் உள்ளதா எனப் பார்த்து, முன்பதிவு செய்து, பணம் செலுத்தி, வரலாற்றைப் பார்க்கலாம். நிர்வாக டாஷ்போர்டு இடங்கள், முன்பதிவுகள், வாகனங்கள் மற்றும் வாடிக்கையாளர்களை நிர்வகிக்கிறது.',
+  'A smart switch with an ESP32 and servo motors that presses existing switches from your phone. Compact enclosure, no rewiring, low cost and easy to install for practical home automation.':'ESP32 மற்றும் சர்வோ மோட்டார்களுடன் இருக்கும் ஸ்மார்ட் சுவிட்ச், உங்கள் போனிலிருந்து ஏற்கனவே உள்ள சுவிட்சுகளை அழுத்துகிறது. சிறிய பெட்டி, வயரிங் மாற்றம் இல்லை, குறைந்த செலவு, எளிதான பொருத்தம்.',
+  'A mobile-first billing solution for everyday shops. Create bills, track stock, purchases, expenses, customers and sales in one simple place, share bills on WhatsApp and download PDFs. Works on desktop too.':'அன்றாட கடைகளுக்கான மொபைல்-முதன்மை பில்லிங் தீர்வு. பில்கள், இருப்பு, கொள்முதல், செலவுகள், வாடிக்கையாளர்கள் மற்றும் விற்பனையை ஒரே இடத்தில் நிர்வகிக்கலாம்; WhatsApp-இல் பில் பகிரலாம், PDF பதிவிறக்கலாம். கணினியிலும் வேலை செய்யும்.',
+  'Web app':'வலை செயலி','Dashboard':'டாஷ்போர்டு','Home automation':'வீட்டு தானியக்கம்','Billing':'பில்லிங்','Stock':'இருப்பு','Mobile-first':'மொபைல்-முதன்மை',
+  'What I do':'நான் செய்வது','Skills &':'திறன்கள் &','services':'சேவைகள்',
+  'Poster and logo design':'போஸ்டர் மற்றும் லோகோ வடிவமைப்பு','Clear, memorable visuals for events, brands and projects.':'நிகழ்வுகள், பிராண்டுகள் மற்றும் திட்டங்களுக்கான தெளிவான, நினைவில் நிற்கும் காட்சிகள்.',
+  'Website development':'இணையதள மேம்பாடு','Fast, responsive sites with motion that feels natural.':'இயல்பாக உணரும் அசைவுடன் வேகமான, அனைத்து திரைகளுக்கும் பொருந்தும் தளங்கள்.',
+  'UI/UX design':'UI/UX வடிவமைப்பு','Complex flows turned into effortless interfaces.':'சிக்கலான செயல்முறைகள் எளிதான இடைமுகங்களாக.',
+  'IoT projects':'IoT திட்டங்கள்','Sensors, hardware and web apps working as one system.':'சென்சார்கள், ஹார்டுவேர் மற்றும் வலை செயலிகள் ஒரே அமைப்பாக.',
+  'Hardware programming':'ஹார்டுவேர் நிரலாக்கம்','ESP32 and Arduino firmware, from prototype to build.':'முன்மாதிரி முதல் இறுதி வடிவம் வரை ESP32 மற்றும் Arduino ஃபார்ம்வேர்.',
+  'Frontend development':'Frontend மேம்பாடு','HTML, CSS, JavaScript and React interfaces.':'HTML, CSS, JavaScript மற்றும் React இடைமுகங்கள்.',
+  'AI agents':'AI உதவியாளர்கள்','Practical AI helpers that automate everyday work.':'அன்றாட வேலைகளை தானியக்கமாக்கும் நடைமுறை AI உதவியாளர்கள்.',
+  'Drawing artist':'ஓவியக் கலைஞர்','Hand-drawn art and sketches that shape my design.':'என் வடிவமைப்பை வடிவமைக்கும் கைவரைந்த ஓவியங்கள்.',
+  'Graphic design':'கிராஃபிக் வடிவமைப்பு','Time management':'நேர மேலாண்மை','Networking':'நெட்வொர்க்கிங்',
+  'Let’s':'வாருங்கள்','work':'இணைந்து','together':'பணியாற்றுவோம்',
+  'Have a project or an idea? Send a message and I’ll reply by email.':'திட்டம் அல்லது யோசனை உள்ளதா? செய்தி அனுப்புங்கள், மின்னஞ்சலில் பதிலளிக்கிறேன்.',
+  'Name':'பெயர்','Email':'மின்னஞ்சல்','Message':'செய்தி','Send message':'செய்தி அனுப்பு','Sending…':'அனுப்புகிறது…',
+  'Message sent. Thank you, I’ll reply soon.':'செய்தி அனுப்பப்பட்டது. நன்றி, விரைவில் பதிலளிக்கிறேன்.',
+  'Please enter your name, a valid email and a message.':'உங்கள் பெயர், சரியான மின்னஞ்சல் மற்றும் செய்தியை உள்ளிடவும்.',
+  '© 2026 V K Dhanvanth Rajinu. All rights reserved.':'© 2026 வி.கே. தன்வந்த் ராஜினு. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.'
+ };
+ var PH={'Your name':'உங்கள் பெயர்','How can I help you?':'நான் எப்படி உதவலாம்?'};
+
+ /* ===== 3. SWITCH ENGINE (no need to edit below) ===== */
+ var lang='en';try{lang=localStorage.getItem('lang')||(navigator.language||'').slice(0,2)==='ta'&&'ta'||'en'}catch(e){}
+ function walk(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode.nodeName;return p==='SCRIPT'||p==='STYLE'||!n.nodeValue.trim()?3:1}}),a=[],n;while(n=w.nextNode())a.push(n);return a}
+ function apply(){
+  walk().forEach(function(n){
+   var v=n.nodeValue;
+   if(lang==='ta'){if(v===n.__t)return;var k=v.trim();if(D[k]){n.__o=v;n.nodeValue=n.__t=v.replace(k,D[k])}}
+   else if(n.__t!==undefined&&v===n.__t){n.nodeValue=n.__o;n.__t=undefined}
+  });
+  document.querySelectorAll('[placeholder]').forEach(function(el){
+   var o=el.dataset.ph||(el.dataset.ph=el.getAttribute('placeholder'));
+   el.setAttribute('placeholder',lang==='ta'&&PH[o]?PH[o]:o)});
+  document.documentElement.lang=lang;
+  btn.querySelectorAll('span').forEach(function(s){s.classList.toggle('on',s.dataset.l===lang)});
+  mo.takeRecords();
+ }
+ var btn=document.createElement('button');btn.className='lg';btn.setAttribute('aria-label','Change language');
+ btn.innerHTML='<span data-l="en">EN</span><span data-l="ta">தமிழ்</span>';
+ var hd=document.querySelector('header'),hire=hd&&hd.querySelector('.hire');
+ if(hd)hd.insertBefore(btn,hire||hd.querySelector('.menu-btn'));else{btn.classList.add('fixed');document.body.appendChild(btn)}
+ var mo=new MutationObserver(function(rs){
+  if(lang!=='ta')return;
+  if(rs.some(function(r){return r.type==='characterData'||[].some.call(r.addedNodes,function(n){return n.nodeType===3||(n.nodeType===1&&n.textContent.trim())})}))apply()});
+ mo.observe(document.body,{childList:true,subtree:true,characterData:true});
+ btn.onclick=function(){lang=lang==='ta'?'en':'ta';try{localStorage.setItem('lang',lang)}catch(e){}apply()};
+ apply();
+})();
+</script>
 </body>
 </html>
